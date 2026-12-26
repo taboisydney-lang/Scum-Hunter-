@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - SCUM HUNTER</title>
+    <meta name="theme-color" content="#0B5ED7">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar"><div class="logo">🛡️ SCUM <span>HUNTER</span></div></header>
+    <main class="page">
+        <h1>Pricing</h1>
+        <p class="muted">Browsing ni bure. Unalipa tu unapotumia service.</p>
+        <div class="card"><h3>🔍 Single Check</h3><h2>3 KES</h2><a href="check.html" class="btn-primary">Check Now</a></div>
+        <div class="card blue-card"><h3>📚 Bundle - All 50 Courses</h3><h2>999 KES</h2><button class="btn-white" onclick="buyBundle()">Pay Now - STK Push</button></div>
+        <div class="card"><h3>📚 Single Course</h3><p>50 / 100 / 200 KES</p><a href="courses.html" class="btn-outline">View Courses</a></div>
+    </main>
+    <nav class="bottom-nav">
+        <a href="home.html">🏠<span>Home</span></a>
+        <a href="check.html">🔍<span>Check</span></a>
+        <a href="courses.html">📚<span>Courses</span></a>
+        <a href="report.html">🚩<span>Report</span></a>
+        <a href="profile.html">👤<span>Profile</span></a>
+    </nav>
+    <script src="app.js"></script>
+    <script src="stk.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    </script>
+</body>
+</html>
