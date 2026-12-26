@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SCUM HUNTER</title>
+    <meta name="theme-color" content="#0B5ED7">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar"><div class="logo">🛡️ SCUM <span>HUNTER</span></div></header>
+    <main class="page">
+        <div class="card center">
+            <div style="font-size: 50px;">👤</div>
+            <h2>Hunter</h2>
+            <p id="profileStats"></p>
+            <span class="badge">🛡️ SCUM HUNTER</span>
+        </div>
+        <div class="list-menu">
+            <a href="wallet.html">💙 Wallet & Points →</a>
+            <a href="my-courses.html">📚 My Courses →</a>
+            <a href="check-history.html">🔍 Check History →</a>
+            <a href="reports.html">🚩 My Reports →</a>
+            <a href="settings.html">⚙️ Settings →</a>
+            <a href="about.html">ℹ️ About →</a>
+            <a href="faq.html">❓ FAQ →</a>
+        </div>
+    </main>
+    <nav class="bottom-nav">
+        <a href="home.html">🏠<span>Home</span></a>
+        <a href="check.html">🔍<span>Check</span></a>
+        <a href="courses.html">📚<span>Courses</span></a>
+        <a href="report.html">🚩<span>Report</span></a>
+        <a href="profile.html" class="active">👤<span>Profile</span></a>
+    </nav>
+    <script src="app.js"></script>
+    <script src="stk.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+        renderProfile();
+    </script>
+</body>
+</html>
