@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - SCUM HUNTER</title>
+    <meta name="theme-color" content="#0B5ED7">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar"><div class="logo">🛡️ SCUM <span>HUNTER</span></div></header>
+    <main class="page">
+        <h1>Settings</h1>
+        <div class="card">
+            <label>Language / Lugha</label>
+            <select id="langSelect" onchange="setLang(this.value)">
+                <option value="en">English</option>
+                <option value="sw">Kiswahili</option>
+            </select>
+            <label style="margin-top: 12px; display: block;">Notifications</label>
+            <select><option>ON</option><option>OFF</option></select>
+            <button class="btn-outline" style="margin-top: 12px;" onclick="clearAllData()">Clear My Data</button>
+        </div>
+        <p><a href="about.html">About</a> • <a href="faq.html">FAQ</a> • <a href="contact.html">Contact</a></p>
+    </main>
+    <nav class="bottom-nav">
+        <a href="home.html">🏠<span>Home</span></a>
+        <a href="check.html">🔍<span>Check</span></a>
+        <a href="courses.html">📚<span>Courses</span></a>
+        <a href="report.html">🚩<span>Report</span></a>
+        <a href="profile.html" class="active">👤<span>Profile</span></a>
+    </nav>
+    <script src="app.js"></script>
+    <script src="stk.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    </script>
+</body>
+</html>
