@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - SCUM HUNTER</title>
+    <meta name="theme-color" content="#0B5ED7">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar"><div class="logo">🛡️ SCUM <span>HUNTER</span></div></header>
+    <main class="page">
+        <h1>Lipa na M-Pesa - STK Push</h1>
+        <div class="card">
+            <div id="paySummary"></div>
+            <label>M-Pesa Phone 07...</label>
+            <input id="payPhone" placeholder="07XXXXXXXX" maxlength="10">
+            <button class="btn-primary big" onclick="payGenericSTK()">Lipa - STK Push</button>
+            <div class="divider">OR</div>
+            <p class="center">Till Backup: <b>123456</b></p>
+            <div id="payStatus"></div>
+        </div>
+    </main>
+    <nav class="bottom-nav">
+        <a href="home.html">🏠<span>Home</span></a>
+        <a href="check.html">🔍<span>Check</span></a>
+        <a href="courses.html">📚<span>Courses</span></a>
+        <a href="report.html">🚩<span>Report</span></a>
+        <a href="profile.html">👤<span>Profile</span></a>
+    </nav>
+    <script src="app.js"></script>
+    <script src="stk.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+        renderPaySummary();
+    </script>
+</body>
+</html>
