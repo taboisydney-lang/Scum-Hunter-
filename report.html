@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Scam - SCUM HUNTER</title>
+    <meta name="theme-color" content="#0B5ED7">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar"><div class="logo">🛡️ SCUM <span>HUNTER</span></div></header>
+    <main class="page">
+        <h1>🚩 Report Scam</h1>
+        <p class="muted">Umeona scam? Report hapa, upate +10 Points.</p>
+        <input id="repName" placeholder="Jina la scam / biashara">
+        <input id="repPhone" placeholder="Namba yake (hiari)">
+        <select id="repType">
+            <option>WhatsApp Task</option>
+            <option>Double Money</option>
+            <option>Fake Job</option>
+            <option>Fake Product</option>
+            <option>Mengine</option>
+        </select>
+        <textarea id="repDesc" placeholder="Eleza kilichotokea..."></textarea>
+        <button class="btn-primary big" onclick="submitReport()">Report - +10 Points</button>
+        <div id="repMsg"></div>
+        <a href="reports.html" class="btn-outline">My Reports</a>
+    </main>
+    <nav class="bottom-nav">
+        <a href="home.html">🏠<span>Home</span></a>
+        <a href="check.html">🔍<span>Check</span></a>
+        <a href="courses.html">📚<span>Courses</span></a>
+        <a href="report.html" class="active">🚩<span>Report</span></a>
+        <a href="profile.html">👤<span>Profile</span></a>
+    </nav>
+    <script src="app.js"></script>
+    <script src="stk.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+    </script>
+</body>
+</html>
