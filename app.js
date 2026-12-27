@@ -294,20 +294,25 @@ function buyCourse(id) {
     location.href = 'payment.html?amount=' + c.price + '&desc=' + encodeURIComponent('Course - ' + c.title) + '&type=course';
 }
 
+// FIXED: Course inasave kabla ya kuhama page
 function completeCoursePayment() {
     let id = parseInt(localStorage.getItem('pendingCourse') || 1);
     let my = getLS('myCourses', []);
     if (!my.includes(id)) my.push(id);
     setLS('myCourses', my);
-    location.href = 'my-courses.html';
+    // Thibitisha imesave
+    let check = getLS('myCourses', []);
+    console.log('Course saved:', id, check);
+    alert('✅ Malipo yamefanikiwa! Course imefunguliwa.');
+    setTimeout(() => { location.href = 'my-courses.html'; }, 300);
 }
 
 function completeBundlePayment() {
     let my = getLS('myCourses', []);
     COURSES.forEach(c => { if (!my.includes(c.id)) my.push(c.id); });
     setLS('myCourses', my);
-    alert('Bundle imefunguliwa!');
-    location.href = 'my-courses.html';
+    alert('✅ Bundle imefunguliwa! Courses zote 50 ziko kwenye My Courses');
+    setTimeout(() => { location.href = 'my-courses.html'; }, 300);
 }
 
 function completeGenericPayment() {
@@ -328,22 +333,25 @@ function renderMyCourses() {
     let el = document.getElementById('myCoursesList');
     if (!el) return;
     let my = getLS('myCourses', []);
-    if (!my.length) { el.innerHTML = '<p>Huna course bado.</p>'; return; }
+    if (!my.length) { el.innerHTML = '<p>Huna course bado. Nenda Courses ukanunue moja.</p>'; return; }
     el.innerHTML = my.map(id => {
         let c = COURSES.find(x => x.id === id);
         if (!c) return '';
         let prog = 40;
-        return `<div class="card"><b>${c.title}</b><p>Progress: ${prog}%</p><div class="progress"><div style="width:${prog}%"></div></div><button class="btn-primary" style="margin-top:8px" onclick="alert('Lesson 1: ${c.learn[0]}')">Continue Learning</button></div>`;
+        return `<div class="card"><b>${c.title}</b><p>${c.cat} • ${c.dur}</p><p>Progress: ${prog}%</p><div class="progress"><div style="width:${prog}%"></div></div><button class="btn-primary" style="margin-top:8px" onclick="alert('Lesson 1: ${c.learn[0]}')">Continue Learning</button></div>`;
     }).join('');
 }
 
-// ========== PAYMENT ==========
+// ========== PAYMENT - FIXED ==========
 function renderPaySummary() {
     let p = new URLSearchParams(location.search);
     let amt = p.get('amount') || localStorage.getItem('pendingAmount') || 3;
     let desc = p.get('desc') || localStorage.getItem('pendingDesc') || 'Check - SCUM HUNTER';
+    let type = p.get('type') || localStorage.getItem('pendingType') || 'course';
+    // Hii ndio ilikuwa inasababisha course isionekane - type ilikuwa inapotea
     localStorage.setItem('pendingAmount', amt);
     localStorage.setItem('pendingDesc', desc);
+    localStorage.setItem('pendingType', type);
     let el = document.getElementById('paySummary');
     if (el) el.innerHTML = `<h3>${desc}</h3><h2>${amt} KES</h2><p>STK Push - M-Pesa</p>`;
 }
@@ -355,9 +363,12 @@ function payGenericSTK() {
     let desc = localStorage.getItem('pendingDesc') || 'Check';
     document.getElementById('payStatus').innerHTML = '<p>⏳ Tafadhali angalia simu yako, weka M-Pesa PIN...</p>';
     sendSTKPush(ph, amt, desc).then(() => {
-        let pin = prompt('M-Pesa STK - Lipa ' + amt + ' KES kwa SCUM HUNTER? Weka PIN (demo: 1234)');
-        if (pin) { completeGenericPayment(); }
-        else { alert('Malipo yameghairiwa, jaribu tena.'); }
+        let ok = confirm('DEMO: Lipa ' + amt + ' KES kwa SCUM HUNTER?\nBonyeza OK kuendelea');
+        if (ok) {
+            completeGenericPayment();
+        } else {
+            alert('Malipo yameghairiwa, jaribu tena.');
+        }
     });
 }
 
