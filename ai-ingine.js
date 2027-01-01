@@ -159,8 +159,7 @@ const AI_ENGINE = {
         if (danger >= 10) {
           return { name: raw, status: "SUSPICIOUS", score: score, reason: "AI IMEJARIBU KUFUNGUA LINK lakini site haikufunguka (inaweza kuwa imezima au inazuia):\n\nRED FLAGS:\n" + analysis.flags.map(function(f, i) { return (i + 1) + ". " + f; }).join("\n") + "\n\nAI FINAL: SUSPICIOUS - Usilipe kabla hujathibitisha kwa njia nyingine.", ai: true, opened: false, flags: analysis.flags };
         }
-        return { name: raw, status: "LEGIT", score: 88, reason: "AI IMECHAM```js
-A URL:\nHakuna red flag kubwa kwenye URL\nDomain inaonekana safi\n\nAI FINAL: Inaonekana safi, lakini site haikufunguka kwa AI - jaribu kuifungua mwenyewe na uangalie kama inaomba PIN / deposit.", ai: true, opened: false, flags: [] };
+        return { name: raw, status: "LEGIT", score: 88, reason: "AI IMECHAMBUA URL:\nHakuna red flag kubwa kwenye URL\nDomain inaonekana safi\n\nAI FINAL: Inaonekana safi, lakini site haikufunguka kwa AI - jaribu kuifungua mwenyewe na uangalie kama inaomba PIN / deposit.", ai: true, opened: false, flags: [] };
         }
       }
     }
